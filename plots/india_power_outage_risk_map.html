@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_20e5a1fc81ff5aa40fc8a9deee2f2010 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style='position:fixed;top:12px;left:55px;z-index:9999;
+                background:white;padding:12px 18px;border-radius:8px;
+                box-shadow:0 2px 8px rgba(0,0,0,0.25);font-family:Arial;'>
+      <b style='font-size:15px'>⚡ India Power Outage Risk Map</b><br>
+      <span style='font-size:11px;color:#555'>
+        Bayesian-Markov Model · States: 6 · Data: 2021–2024
+      </span>
+    </div>
+    
+    
+    <div style='position:fixed;bottom:30px;left:30px;z-index:9999;
+                background:white;padding:10px 14px;border-radius:8px;
+                box-shadow:0 2px 6px rgba(0,0,0,0.2);font-family:Arial;
+                font-size:11px;'>
+      <b>Risk Level</b><br>
+      <span style='color:#e74c3c'>&#9679;</span> HIGH (≥50%)<br>
+      <span style='color:#e67e22'>&#9679;</span> MOD-HIGH (30–50%)<br>
+      <span style='color:#f1c40f'>&#9679;</span> MODERATE (15–30%)<br>
+      <span style='color:#2ecc71'>&#9679;</span> LOW (&lt;15%)<br>
+    </div>
+    
+    
+            <div class="folium-map" id="map_20e5a1fc81ff5aa40fc8a9deee2f2010" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_20e5a1fc81ff5aa40fc8a9deee2f2010 = L.map(
+                "map_20e5a1fc81ff5aa40fc8a9deee2f2010",
+                {
+                    center: [22.0, 82.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_882584c229730c2c606bffbfdf9518d2 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_882584c229730c2c606bffbfdf9518d2.addTo(map_20e5a1fc81ff5aa40fc8a9deee2f2010);
+        
+    
+            var feature_group_cbbd4d8f8041590f91baefb1fb7caeb1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_ce5efa52134db250772de1b9be3cd589 = L.circleMarker(
+                [10.9, 78.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 21.092789523409614, "stroke": true, "weight": 3}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+        var popup_12b2f82e4a341fad045095842fa881e1 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_e78e7abe6aa8fa123ff7d64b53befc5b = $(`<div id="html_e78e7abe6aa8fa123ff7d64b53befc5b" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Tamil Nadu</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             2.4%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.013 / 0.950 / 0.037         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.1%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.3%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.4%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_12b2f82e4a341fad045095842fa881e1.setContent(html_e78e7abe6aa8fa123ff7d64b53befc5b);
+            
+        
+
+        circle_marker_ce5efa52134db250772de1b9be3cd589.bindPopup(popup_12b2f82e4a341fad045095842fa881e1)
+        ;
+
+        
+    
+    
+            circle_marker_ce5efa52134db250772de1b9be3cd589.bindTooltip(
+                `<div>
+                     Tamil Nadu: P(Outage)=2.4% [Overall]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e4860f1fb77e1c6f7f209d9271e03ad5 = L.marker(
+                [11.4, 78.7],
+                {
+}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+            var div_icon_f20080db575532f471ce1e2297f34754 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eTamil Nadu\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_e4860f1fb77e1c6f7f209d9271e03ad5.setIcon(div_icon_f20080db575532f471ce1e2297f34754);
+            
+    
+            var circle_marker_49a96a5e68080b4cd03262308e216de5 = L.circleMarker(
+                [15.3, 75.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 23.094973965987823, "stroke": true, "weight": 3}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+        var popup_71d7af53c6cc51da2c25d0c009733b77 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_cde8ea53e5d14d7c5ef3199fc328ca17 = $(`<div id="html_cde8ea53e5d14d7c5ef3199fc328ca17" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Karnataka</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             6.9%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.048 / 0.871 / 0.081         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.2%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.1%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>4.6%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>6.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_71d7af53c6cc51da2c25d0c009733b77.setContent(html_cde8ea53e5d14d7c5ef3199fc328ca17);
+            
+        
+
+        circle_marker_49a96a5e68080b4cd03262308e216de5.bindPopup(popup_71d7af53c6cc51da2c25d0c009733b77)
+        ;
+
+        
+    
+    
+            circle_marker_49a96a5e68080b4cd03262308e216de5.bindTooltip(
+                `<div>
+                     Karnataka: P(Outage)=6.9% [Overall]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e0d7a12731e1c2b28491c565b2ae44f3 = L.marker(
+                [15.8, 75.7],
+                {
+}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+            var div_icon_2e0fd0b880c6846bd2a32eec3233d84f = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eKarnataka\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_e0d7a12731e1c2b28491c565b2ae44f3.setIcon(div_icon_2e0fd0b880c6846bd2a32eec3233d84f);
+            
+    
+            var circle_marker_ffd684693d0ede42483440ad883cc86e = L.circleMarker(
+                [27.0, 74.2],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 22.34259815242494, "stroke": true, "weight": 3}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+        var popup_a248d2e72dab0f190801f87e25183c77 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_1fd665d32436a1b508e92740e0c0aa37 = $(`<div id="html_1fd665d32436a1b508e92740e0c0aa37" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Rajasthan</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             5.2%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.043 / 0.881 / 0.077         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.8%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.3%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.2%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_a248d2e72dab0f190801f87e25183c77.setContent(html_1fd665d32436a1b508e92740e0c0aa37);
+            
+        
+
+        circle_marker_ffd684693d0ede42483440ad883cc86e.bindPopup(popup_a248d2e72dab0f190801f87e25183c77)
+        ;
+
+        
+    
+    
+            circle_marker_ffd684693d0ede42483440ad883cc86e.bindTooltip(
+                `<div>
+                     Rajasthan: P(Outage)=5.2% [Overall]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_225feec69a2cbc578c2d1843286e4bf5 = L.marker(
+                [27.5, 74.2],
+                {
+}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+            var div_icon_1476f4a7e923e50eeb540fc44a42abd6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eRajasthan\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_225feec69a2cbc578c2d1843286e4bf5.setIcon(div_icon_1476f4a7e923e50eeb540fc44a42abd6);
+            
+    
+            var circle_marker_7a13b69fae6bf4e0ef8ec4411c11e930 = L.circleMarker(
+                [29.2, 76.1],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 26.72084495066135, "stroke": true, "weight": 3}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+        var popup_a82b58e25c1d9c7084943e6fdbf13089 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_23dd4b7212635655ee24b03bca27f258 = $(`<div id="html_23dd4b7212635655ee24b03bca27f258" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Haryana</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             14.9%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.210 / 0.633 / 0.157         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>20.7%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>15.7%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.8%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>14.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_a82b58e25c1d9c7084943e6fdbf13089.setContent(html_23dd4b7212635655ee24b03bca27f258);
+            
+        
+
+        circle_marker_7a13b69fae6bf4e0ef8ec4411c11e930.bindPopup(popup_a82b58e25c1d9c7084943e6fdbf13089)
+        ;
+
+        
+    
+    
+            circle_marker_7a13b69fae6bf4e0ef8ec4411c11e930.bindTooltip(
+                `<div>
+                     Haryana: P(Outage)=14.9% [Overall]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4b712993e338b7c4ebac1b2b927ee217 = L.marker(
+                [29.7, 76.1],
+                {
+}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+            var div_icon_e65f95a03772213d8a6056135ff13c47 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eHaryana\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_4b712993e338b7c4ebac1b2b927ee217.setIcon(div_icon_e65f95a03772213d8a6056135ff13c47);
+            
+    
+            var circle_marker_20cc5e63d25535531be12fd4585b60a7 = L.circleMarker(
+                [26.2, 92.9],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 21.724749947512073, "stroke": true, "weight": 3}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+        var popup_f148a987a32ae5fc883b043820a75d87 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_957ffc0b0394f021e96f32bdb7e897dd = $(`<div id="html_957ffc0b0394f021e96f32bdb7e897dd" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Assam</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             3.8%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.139 / 0.796 / 0.065         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.8%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_f148a987a32ae5fc883b043820a75d87.setContent(html_957ffc0b0394f021e96f32bdb7e897dd);
+            
+        
+
+        circle_marker_20cc5e63d25535531be12fd4585b60a7.bindPopup(popup_f148a987a32ae5fc883b043820a75d87)
+        ;
+
+        
+    
+    
+            circle_marker_20cc5e63d25535531be12fd4585b60a7.bindTooltip(
+                `<div>
+                     Assam: P(Outage)=3.8% [Overall]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2fdd93d508b868735f89c8b8bc4b9ea1 = L.marker(
+                [26.7, 92.9],
+                {
+}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+            var div_icon_bd1933dd1c1dff75eb27082de3fe5cf6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eAssam\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_2fdd93d508b868735f89c8b8bc4b9ea1.setIcon(div_icon_bd1933dd1c1dff75eb27082de3fe5cf6);
+            
+    
+            var circle_marker_abab757888235644ea3db35a781fb5c4 = L.circleMarker(
+                [23.4, 87.9],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 25.281333403317237, "stroke": true, "weight": 3}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+        var popup_49cd11946320d2dc9d40687e61bb92b3 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_2777966dc812a434b62db095769e8608 = $(`<div id="html_2777966dc812a434b62db095769e8608" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>West Bengal</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             11.7%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.142 / 0.729 / 0.128         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>19.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.5%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.7%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_49cd11946320d2dc9d40687e61bb92b3.setContent(html_2777966dc812a434b62db095769e8608);
+            
+        
+
+        circle_marker_abab757888235644ea3db35a781fb5c4.bindPopup(popup_49cd11946320d2dc9d40687e61bb92b3)
+        ;
+
+        
+    
+    
+            circle_marker_abab757888235644ea3db35a781fb5c4.bindTooltip(
+                `<div>
+                     West Bengal: P(Outage)=11.7% [Overall]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0fc73382bd597b9cbeb47ca3192ab90d = L.marker(
+                [23.9, 87.9],
+                {
+}
+            ).addTo(feature_group_cbbd4d8f8041590f91baefb1fb7caeb1);
+        
+    
+            var div_icon_296443a4732c94f00155fafd715ef557 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eWest Bengal\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_0fc73382bd597b9cbeb47ca3192ab90d.setIcon(div_icon_296443a4732c94f00155fafd715ef557);
+            
+    
+            feature_group_cbbd4d8f8041590f91baefb1fb7caeb1.addTo(map_20e5a1fc81ff5aa40fc8a9deee2f2010);
+        
+    
+            var feature_group_284a46c30c1729b4fbcbced71796089b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_cdabe3469e1f44889803646107b3c76c = L.circleMarker(
+                [10.9, 78.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 21.393521056977704, "stroke": true, "weight": 3}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+        var popup_67ce36ceb506e6901311cca49acf6ae7 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_ceb37988899fb247dbec2780d67c42bd = $(`<div id="html_ceb37988899fb247dbec2780d67c42bd" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Tamil Nadu</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             3.1%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.013 / 0.950 / 0.037         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.1%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.3%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.4%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_67ce36ceb506e6901311cca49acf6ae7.setContent(html_ceb37988899fb247dbec2780d67c42bd);
+            
+        
+
+        circle_marker_cdabe3469e1f44889803646107b3c76c.bindPopup(popup_67ce36ceb506e6901311cca49acf6ae7)
+        ;
+
+        
+    
+    
+            circle_marker_cdabe3469e1f44889803646107b3c76c.bindTooltip(
+                `<div>
+                     Tamil Nadu: P(Outage)=3.1% [Summer]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e170dd6c51dca6fc55b3369be2e07609 = L.marker(
+                [11.4, 78.7],
+                {
+}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+            var div_icon_56c844d42585ecab0481c909bdcdd820 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eTamil Nadu\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_e170dd6c51dca6fc55b3369be2e07609.setIcon(div_icon_56c844d42585ecab0481c909bdcdd820);
+            
+    
+            var circle_marker_ab0d9793d7657426d51c629d6ca3e32d = L.circleMarker(
+                [15.3, 75.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 24.568250619322875, "stroke": true, "weight": 3}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+        var popup_fbf90dde5cea376cad430534e8a2e966 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_2f8477fd4529f814250f709c0f87d67f = $(`<div id="html_2f8477fd4529f814250f709c0f87d67f" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Karnataka</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             10.2%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.048 / 0.871 / 0.081         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.2%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.1%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>4.6%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>6.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_fbf90dde5cea376cad430534e8a2e966.setContent(html_2f8477fd4529f814250f709c0f87d67f);
+            
+        
+
+        circle_marker_ab0d9793d7657426d51c629d6ca3e32d.bindPopup(popup_fbf90dde5cea376cad430534e8a2e966)
+        ;
+
+        
+    
+    
+            circle_marker_ab0d9793d7657426d51c629d6ca3e32d.bindTooltip(
+                `<div>
+                     Karnataka: P(Outage)=10.2% [Summer]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5d3c74e8cf6750997e567fd95f8bd3cc = L.marker(
+                [15.8, 75.7],
+                {
+}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+            var div_icon_b7929425cbe75edcd76f857f8e4f9a72 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eKarnataka\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_5d3c74e8cf6750997e567fd95f8bd3cc.setIcon(div_icon_b7929425cbe75edcd76f857f8e4f9a72);
+            
+    
+            var circle_marker_fb80bfa7449301e5c8be29d9aafdd7a2 = L.circleMarker(
+                [27.0, 74.2],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 23.411531379025597, "stroke": true, "weight": 3}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+        var popup_f9e74cac8957b68d82606b63dbf06bce = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_5fbdf5ecef32ea85768bfde1b930b66e = $(`<div id="html_5fbdf5ecef32ea85768bfde1b930b66e" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Rajasthan</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             7.6%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.043 / 0.881 / 0.077         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.8%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.3%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.2%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_f9e74cac8957b68d82606b63dbf06bce.setContent(html_5fbdf5ecef32ea85768bfde1b930b66e);
+            
+        
+
+        circle_marker_fb80bfa7449301e5c8be29d9aafdd7a2.bindPopup(popup_f9e74cac8957b68d82606b63dbf06bce)
+        ;
+
+        
+    
+    
+            circle_marker_fb80bfa7449301e5c8be29d9aafdd7a2.bindTooltip(
+                `<div>
+                     Rajasthan: P(Outage)=7.6% [Summer]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b1100d02cab023c9701c0291fa7f5bdf = L.marker(
+                [27.5, 74.2],
+                {
+}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+            var div_icon_ffec59216920da3783a9b7b240512bc6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eRajasthan\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_b1100d02cab023c9701c0291fa7f5bdf.setIcon(div_icon_ffec59216920da3783a9b7b240512bc6);
+            
+    
+            var circle_marker_6cb2c72310c867f65a510029cabda70d = L.circleMarker(
+                [29.2, 76.1],
+                {"bubblingMouseEvents": true, "color": "#f1c40f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 29.336340627580512, "stroke": true, "weight": 3}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+        var popup_0e03f5ee230286d1fd54ec89b096a5af = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_77b8e9bc96d0dfc4164d5ba65dbbf284 = $(`<div id="html_77b8e9bc96d0dfc4164d5ba65dbbf284" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#f1c40f;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Haryana</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           MODERATE         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#f1c40f;font-size:14px;font-weight:bold'>             20.7%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.210 / 0.633 / 0.157         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>20.7%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>15.7%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.8%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>14.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_0e03f5ee230286d1fd54ec89b096a5af.setContent(html_77b8e9bc96d0dfc4164d5ba65dbbf284);
+            
+        
+
+        circle_marker_6cb2c72310c867f65a510029cabda70d.bindPopup(popup_0e03f5ee230286d1fd54ec89b096a5af)
+        ;
+
+        
+    
+    
+            circle_marker_6cb2c72310c867f65a510029cabda70d.bindTooltip(
+                `<div>
+                     Haryana: P(Outage)=20.7% [Summer]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_040d40c95c4236fa6ffe320b7279e5d1 = L.marker(
+                [29.7, 76.1],
+                {
+}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+            var div_icon_596f5c601d0660cb20479e8eedb129da = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eHaryana\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_040d40c95c4236fa6ffe320b7279e5d1.setIcon(div_icon_596f5c601d0660cb20479e8eedb129da);
+            
+    
+            var circle_marker_39afe7c2a70ede3c0cfda424bf4a60b8 = L.circleMarker(
+                [26.2, 92.9],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 22.238357968620974, "stroke": true, "weight": 3}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+        var popup_7ee23db900a9aa24999eac4c7efc1b75 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_4e4cb3234bafb3f329c10f371786e7bc = $(`<div id="html_4e4cb3234bafb3f329c10f371786e7bc" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Assam</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             5.0%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.139 / 0.796 / 0.065         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.8%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_7ee23db900a9aa24999eac4c7efc1b75.setContent(html_4e4cb3234bafb3f329c10f371786e7bc);
+            
+        
+
+        circle_marker_39afe7c2a70ede3c0cfda424bf4a60b8.bindPopup(popup_7ee23db900a9aa24999eac4c7efc1b75)
+        ;
+
+        
+    
+    
+            circle_marker_39afe7c2a70ede3c0cfda424bf4a60b8.bindTooltip(
+                `<div>
+                     Assam: P(Outage)=5.0% [Summer]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b666591da39404894a0b255423a9174a = L.marker(
+                [26.7, 92.9],
+                {
+}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+            var div_icon_4fa8103c1ad58661b93e4a160b85126f = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eAssam\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_b666591da39404894a0b255423a9174a.setIcon(div_icon_4fa8103c1ad58661b93e4a160b85126f);
+            
+    
+            var circle_marker_7ef504a3592c00036702a7d22279148a = L.circleMarker(
+                [23.4, 87.9],
+                {"bubblingMouseEvents": true, "color": "#f1c40f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 28.800996696944672, "stroke": true, "weight": 3}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+        var popup_5afc3547bf2d2ee4fbc5ff5579900311 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_359ddd772b19e9e579eb214db5d01ff1 = $(`<div id="html_359ddd772b19e9e579eb214db5d01ff1" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#f1c40f;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>West Bengal</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           MODERATE         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#f1c40f;font-size:14px;font-weight:bold'>             19.6%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.142 / 0.729 / 0.128         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>19.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.5%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.7%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_5afc3547bf2d2ee4fbc5ff5579900311.setContent(html_359ddd772b19e9e579eb214db5d01ff1);
+            
+        
+
+        circle_marker_7ef504a3592c00036702a7d22279148a.bindPopup(popup_5afc3547bf2d2ee4fbc5ff5579900311)
+        ;
+
+        
+    
+    
+            circle_marker_7ef504a3592c00036702a7d22279148a.bindTooltip(
+                `<div>
+                     West Bengal: P(Outage)=19.6% [Summer]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_21ff8e0e56340edc8ed51c211ddacebd = L.marker(
+                [23.9, 87.9],
+                {
+}
+            ).addTo(feature_group_284a46c30c1729b4fbcbced71796089b);
+        
+    
+            var div_icon_cadceb73bdb09e98a4f0e0fe698628ad = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eWest Bengal\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_21ff8e0e56340edc8ed51c211ddacebd.setIcon(div_icon_cadceb73bdb09e98a4f0e0fe698628ad);
+            
+    
+            var feature_group_8946eeb69bfe831da2d13be5d37bf3c4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_c9575160d937cd76345b721e0a2cc0fe = L.circleMarker(
+                [10.9, 78.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 21.01421658259773, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+        var popup_6ee6cf16adc353c15aad4d9fb93df89b = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_5d19da0dc107cbcef1351f41eb9a0c2e = $(`<div id="html_5d19da0dc107cbcef1351f41eb9a0c2e" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Tamil Nadu</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             2.3%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.013 / 0.950 / 0.037         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.1%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.3%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.4%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_6ee6cf16adc353c15aad4d9fb93df89b.setContent(html_5d19da0dc107cbcef1351f41eb9a0c2e);
+            
+        
+
+        circle_marker_c9575160d937cd76345b721e0a2cc0fe.bindPopup(popup_6ee6cf16adc353c15aad4d9fb93df89b)
+        ;
+
+        
+    
+    
+            circle_marker_c9575160d937cd76345b721e0a2cc0fe.bindTooltip(
+                `<div>
+                     Tamil Nadu: P(Outage)=2.3% [Monsoon]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f0d5281d37347d78b44db41988c56e96 = L.marker(
+                [11.4, 78.7],
+                {
+}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+            var div_icon_160e559ca320ac3913d9b5d6784b3a94 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eTamil Nadu\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_f0d5281d37347d78b44db41988c56e96.setIcon(div_icon_160e559ca320ac3913d9b5d6784b3a94);
+            
+    
+            var circle_marker_3584fd00e2e2356af7775a60e9451403 = L.circleMarker(
+                [15.3, 75.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 23.21462295081967, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+        var popup_e826314bdc98273d0e2d2bd521cfc4f4 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_61dda02183006cb8b5c5972e346ef997 = $(`<div id="html_61dda02183006cb8b5c5972e346ef997" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Karnataka</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             7.1%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.048 / 0.871 / 0.081         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.2%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.1%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>4.6%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>6.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_e826314bdc98273d0e2d2bd521cfc4f4.setContent(html_61dda02183006cb8b5c5972e346ef997);
+            
+        
+
+        circle_marker_3584fd00e2e2356af7775a60e9451403.bindPopup(popup_e826314bdc98273d0e2d2bd521cfc4f4)
+        ;
+
+        
+    
+    
+            circle_marker_3584fd00e2e2356af7775a60e9451403.bindTooltip(
+                `<div>
+                     Karnataka: P(Outage)=7.1% [Monsoon]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e6d5a25c32b8cfd4b21466f4971e0b32 = L.marker(
+                [15.8, 75.7],
+                {
+}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+            var div_icon_a7ffca4850b961abcd5c5e9075f5bdde = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eKarnataka\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_e6d5a25c32b8cfd4b21466f4971e0b32.setIcon(div_icon_a7ffca4850b961abcd5c5e9075f5bdde);
+            
+    
+            var circle_marker_1da5ab2c43f4654d939c1ce7e4e87f77 = L.circleMarker(
+                [27.0, 74.2],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 22.60293505674653, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+        var popup_b866726252a915f135200d13f9ac56fb = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_b9e032aaf5e7681cc656103d9adb533e = $(`<div id="html_b9e032aaf5e7681cc656103d9adb533e" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Rajasthan</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             5.8%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.043 / 0.881 / 0.077         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.8%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.3%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.2%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_b866726252a915f135200d13f9ac56fb.setContent(html_b9e032aaf5e7681cc656103d9adb533e);
+            
+        
+
+        circle_marker_1da5ab2c43f4654d939c1ce7e4e87f77.bindPopup(popup_b866726252a915f135200d13f9ac56fb)
+        ;
+
+        
+    
+    
+            circle_marker_1da5ab2c43f4654d939c1ce7e4e87f77.bindTooltip(
+                `<div>
+                     Rajasthan: P(Outage)=5.8% [Monsoon]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_168e627cff4f114d7c91fd5192444928 = L.marker(
+                [27.5, 74.2],
+                {
+}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+            var div_icon_c517537439c19f4c3b9f7149a9d27012 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eRajasthan\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_168e627cff4f114d7c91fd5192444928.setIcon(div_icon_c517537439c19f4c3b9f7149a9d27012);
+            
+    
+            var circle_marker_94a844b98586d119856599c11b9cd92f = L.circleMarker(
+                [29.2, 76.1],
+                {"bubblingMouseEvents": true, "color": "#f1c40f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 27.048671185372005, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+        var popup_0759cca7091382f8cc7f29e5bfffdfaa = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_066e34a97250e1c7dad9cd7f5709f5b7 = $(`<div id="html_066e34a97250e1c7dad9cd7f5709f5b7" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#f1c40f;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Haryana</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           MODERATE         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#f1c40f;font-size:14px;font-weight:bold'>             15.7%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.210 / 0.633 / 0.157         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>20.7%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>15.7%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.8%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>14.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_0759cca7091382f8cc7f29e5bfffdfaa.setContent(html_066e34a97250e1c7dad9cd7f5709f5b7);
+            
+        
+
+        circle_marker_94a844b98586d119856599c11b9cd92f.bindPopup(popup_0759cca7091382f8cc7f29e5bfffdfaa)
+        ;
+
+        
+    
+    
+            circle_marker_94a844b98586d119856599c11b9cd92f.bindTooltip(
+                `<div>
+                     Haryana: P(Outage)=15.7% [Monsoon]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ba9f8ddf9861f4af5a95eaadccf84be0 = L.marker(
+                [29.7, 76.1],
+                {
+}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+            var div_icon_68cad59ec6f817711cf60c4520a7a6c5 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eHaryana\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_ba9f8ddf9861f4af5a95eaadccf84be0.setIcon(div_icon_68cad59ec6f817711cf60c4520a7a6c5);
+            
+    
+            var circle_marker_1ae2104e8e2e52512be042649e6fe142 = L.circleMarker(
+                [26.2, 92.9],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 22.255549810844894, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+        var popup_0a00c4710d9aa218849115382303d217 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_ace400203ecb1056e41bc8765e9bef19 = $(`<div id="html_ace400203ecb1056e41bc8765e9bef19" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Assam</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             5.0%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.139 / 0.796 / 0.065         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.8%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_0a00c4710d9aa218849115382303d217.setContent(html_ace400203ecb1056e41bc8765e9bef19);
+            
+        
+
+        circle_marker_1ae2104e8e2e52512be042649e6fe142.bindPopup(popup_0a00c4710d9aa218849115382303d217)
+        ;
+
+        
+    
+    
+            circle_marker_1ae2104e8e2e52512be042649e6fe142.bindTooltip(
+                `<div>
+                     Assam: P(Outage)=5.0% [Monsoon]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d12c7e734aaf2a001a9fedbe1e2cf865 = L.marker(
+                [26.7, 92.9],
+                {
+}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+            var div_icon_6f3793b43d682f78eb9f73caf63edbf6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eAssam\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_d12c7e734aaf2a001a9fedbe1e2cf865.setIcon(div_icon_6f3793b43d682f78eb9f73caf63edbf6);
+            
+    
+            var circle_marker_3eb385282782fbab66bdca204e7168bc = L.circleMarker(
+                [23.4, 87.9],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 24.944319672131147, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+        var popup_84699f3a14645ae4cea18aebdf0c6a74 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_fcb6ed0576f7e55627ea9215700e6396 = $(`<div id="html_fcb6ed0576f7e55627ea9215700e6396" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>West Bengal</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             11.0%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.142 / 0.729 / 0.128         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>19.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.5%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.7%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_84699f3a14645ae4cea18aebdf0c6a74.setContent(html_fcb6ed0576f7e55627ea9215700e6396);
+            
+        
+
+        circle_marker_3eb385282782fbab66bdca204e7168bc.bindPopup(popup_84699f3a14645ae4cea18aebdf0c6a74)
+        ;
+
+        
+    
+    
+            circle_marker_3eb385282782fbab66bdca204e7168bc.bindTooltip(
+                `<div>
+                     West Bengal: P(Outage)=11.0% [Monsoon]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3c89d93018029ea8a6a8140375dea73f = L.marker(
+                [23.9, 87.9],
+                {
+}
+            ).addTo(feature_group_8946eeb69bfe831da2d13be5d37bf3c4);
+        
+    
+            var div_icon_c8e2fcbc8b61328f4272d11c3ff12470 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eWest Bengal\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_3c89d93018029ea8a6a8140375dea73f.setIcon(div_icon_c8e2fcbc8b61328f4272d11c3ff12470);
+            
+    
+            var feature_group_0b1e7b8dccf38f68b757fb20b0603252 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_fa896c835ea1bb15a59e3ac2540a2bde = L.circleMarker(
+                [10.9, 78.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 20.970933367243134, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+        var popup_0ee012939ff84340a6a99d069c786c63 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_5f675e89b5ea8dec36f6f5c58ac738e7 = $(`<div id="html_5f675e89b5ea8dec36f6f5c58ac738e7" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Tamil Nadu</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             2.2%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.013 / 0.950 / 0.037         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.1%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.3%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.4%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_0ee012939ff84340a6a99d069c786c63.setContent(html_5f675e89b5ea8dec36f6f5c58ac738e7);
+            
+        
+
+        circle_marker_fa896c835ea1bb15a59e3ac2540a2bde.bindPopup(popup_0ee012939ff84340a6a99d069c786c63)
+        ;
+
+        
+    
+    
+            circle_marker_fa896c835ea1bb15a59e3ac2540a2bde.bindTooltip(
+                `<div>
+                     Tamil Nadu: P(Outage)=2.2% [Winter]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3da3c20567794de54117b5d25ebc7b1c = L.marker(
+                [11.4, 78.7],
+                {
+}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+            var div_icon_6c5a6b7b1886f1dc357be9bbb25fe1ed = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eTamil Nadu\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_3da3c20567794de54117b5d25ebc7b1c.setIcon(div_icon_6c5a6b7b1886f1dc357be9bbb25fe1ed);
+            
+    
+            var circle_marker_989d973df540a93e116db16b78897409 = L.circleMarker(
+                [15.3, 75.7],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 22.09095498474059, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+        var popup_f8853d534618a32a70b454a703ddf96e = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_0e0c9f34d06427ad6645a4df086fff8b = $(`<div id="html_0e0c9f34d06427ad6645a4df086fff8b" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Karnataka</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             4.6%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.048 / 0.871 / 0.081         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.2%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.1%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>4.6%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>6.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_f8853d534618a32a70b454a703ddf96e.setContent(html_0e0c9f34d06427ad6645a4df086fff8b);
+            
+        
+
+        circle_marker_989d973df540a93e116db16b78897409.bindPopup(popup_f8853d534618a32a70b454a703ddf96e)
+        ;
+
+        
+    
+    
+            circle_marker_989d973df540a93e116db16b78897409.bindTooltip(
+                `<div>
+                     Karnataka: P(Outage)=4.6% [Winter]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_635172e009d83bbb5a147bf22515050b = L.marker(
+                [15.8, 75.7],
+                {
+}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+            var div_icon_bd587c66f3b00dedf3e87bfbf898a190 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eKarnataka\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_635172e009d83bbb5a147bf22515050b.setIcon(div_icon_bd587c66f3b00dedf3e87bfbf898a190);
+            
+    
+            var circle_marker_85566b5b1da7d27ecafcce518a0b3e15 = L.circleMarker(
+                [27.0, 74.2],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 21.474148270600203, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+        var popup_1a1dd3db288109dab0e57de4d8b474dc = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_9dfbbb1cba95b78bce1aa472ee7cec21 = $(`<div id="html_9dfbbb1cba95b78bce1aa472ee7cec21" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Rajasthan</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             3.3%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.043 / 0.881 / 0.077         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.8%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.3%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.2%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_1a1dd3db288109dab0e57de4d8b474dc.setContent(html_9dfbbb1cba95b78bce1aa472ee7cec21);
+            
+        
+
+        circle_marker_85566b5b1da7d27ecafcce518a0b3e15.bindPopup(popup_1a1dd3db288109dab0e57de4d8b474dc)
+        ;
+
+        
+    
+    
+            circle_marker_85566b5b1da7d27ecafcce518a0b3e15.bindTooltip(
+                `<div>
+                     Rajasthan: P(Outage)=3.3% [Winter]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9bc31d80c2231c14b83093c20559cdb5 = L.marker(
+                [27.5, 74.2],
+                {
+}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+            var div_icon_d4418f30e8e45dfed47054e27f6e15a3 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eRajasthan\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_9bc31d80c2231c14b83093c20559cdb5.setIcon(div_icon_d4418f30e8e45dfed47054e27f6e15a3);
+            
+    
+            var circle_marker_8ee7d07d48547ed13670edb38f1f588d = L.circleMarker(
+                [29.2, 76.1],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 24.845312054933874, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+        var popup_0027c4be9991864148794571ab806d8b = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_654d7d2485b41552f7f4b2bc576dd88c = $(`<div id="html_654d7d2485b41552f7f4b2bc576dd88c" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Haryana</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             10.8%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.210 / 0.633 / 0.157         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>20.7%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>15.7%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>10.8%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>14.9%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_0027c4be9991864148794571ab806d8b.setContent(html_654d7d2485b41552f7f4b2bc576dd88c);
+            
+        
+
+        circle_marker_8ee7d07d48547ed13670edb38f1f588d.bindPopup(popup_0027c4be9991864148794571ab806d8b)
+        ;
+
+        
+    
+    
+            circle_marker_8ee7d07d48547ed13670edb38f1f588d.bindTooltip(
+                `<div>
+                     Haryana: P(Outage)=10.8% [Winter]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_da6cdb31d51926af7288152189a21028 = L.marker(
+                [29.7, 76.1],
+                {
+}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+            var div_icon_e0b75b01766b75fc0f8b5b2d2c704839 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eHaryana\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_da6cdb31d51926af7288152189a21028.setIcon(div_icon_e0b75b01766b75fc0f8b5b2d2c704839);
+            
+    
+            var circle_marker_5af0396d22220b21a8360a5f9c132751 = L.circleMarker(
+                [26.2, 92.9],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 20.980178280773142, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+        var popup_0ff17f73b6a86f7c9ddb1255c7af3c66 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_2fd810807d7bd8b9b45ebce4405f7131 = $(`<div id="html_2fd810807d7bd8b9b45ebce4405f7131" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>Assam</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             2.2%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.139 / 0.796 / 0.065         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>5.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>2.2%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>3.8%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_0ff17f73b6a86f7c9ddb1255c7af3c66.setContent(html_2fd810807d7bd8b9b45ebce4405f7131);
+            
+        
+
+        circle_marker_5af0396d22220b21a8360a5f9c132751.bindPopup(popup_0ff17f73b6a86f7c9ddb1255c7af3c66)
+        ;
+
+        
+    
+    
+            circle_marker_5af0396d22220b21a8360a5f9c132751.bindTooltip(
+                `<div>
+                     Assam: P(Outage)=2.2% [Winter]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b9afae38aab84dbd2ad251642461f6c7 = L.marker(
+                [26.7, 92.9],
+                {
+}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+            var div_icon_081b49533ca516be202f85321730c0db = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eAssam\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_b9afae38aab84dbd2ad251642461f6c7.setIcon(div_icon_081b49533ca516be202f85321730c0db);
+            
+    
+            var circle_marker_34146db3f86d2c7cc185e1f362e39bd5 = L.circleMarker(
+                [23.4, 87.9],
+                {"bubblingMouseEvents": true, "color": "#2ecc71", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.9, "radius": 23.38519481180061, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+        var popup_c0a3c0fc4c22c611419bbd1575afd6df = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_9bdb8c2b5631f492465f11cf23810627 = $(`<div id="html_9bdb8c2b5631f492465f11cf23810627" style="width: 100.0%; height: 100.0%;">     <div style='font-family:Arial,sans-serif;width:290px;font-size:12px'>       <div style='background:#2ecc71;padding:10px;border-radius:6px 6px 0 0;'>         <span style='color:white;font-size:15px;font-weight:bold'>West Bengal</span>         <span style='color:white;float:right;font-size:18px;font-weight:bold'>           LOW         </span>       </div>       <div style='padding:10px;border:1px solid #ddd;border-top:none;                   border-radius:0 0 6px 6px'>         <p style='margin:4px 0'><b>Overall Outage Risk:</b>           <span style='color:#2ecc71;font-size:14px;font-weight:bold'>             7.5%           </span>         </p>         <p style='margin:4px 0'><b>Steady-State (Normal / Stressed / Outage):</b><br/>           0.142 / 0.729 / 0.128         </p>         <p style='margin:4px 0'><b>Seasonal Breakdown:</b></p>         <table style='border-collapse:collapse;width:100%'>           <tr style='background:#f5f5f5'>             <th style='padding:3px 8px;text-align:left'>Season</th>             <th style='padding:3px 8px;text-align:left'>P(Outage)</th>           </tr>           <tr><td style='padding:3px 8px'>Summer</td><td style='padding:3px 8px;color:#f1c40f;font-weight:bold'>19.6%</td></tr><tr><td style='padding:3px 8px'>Monsoon</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.0%</td></tr><tr><td style='padding:3px 8px'>Winter</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>7.5%</td></tr><tr><td style='padding:3px 8px'>Overall</td><td style='padding:3px 8px;color:#2ecc71;font-weight:bold'>11.7%</td></tr>         </table>         <p style='margin:6px 0 2px;color:#666;font-size:10px'>           Based on 4763 days of data (2021–2024) · Markov + Bayesian model         </p>       </div>     </div>     </div>`)[0];
+                popup_c0a3c0fc4c22c611419bbd1575afd6df.setContent(html_9bdb8c2b5631f492465f11cf23810627);
+            
+        
+
+        circle_marker_34146db3f86d2c7cc185e1f362e39bd5.bindPopup(popup_c0a3c0fc4c22c611419bbd1575afd6df)
+        ;
+
+        
+    
+    
+            circle_marker_34146db3f86d2c7cc185e1f362e39bd5.bindTooltip(
+                `<div>
+                     West Bengal: P(Outage)=7.5% [Winter]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f71656a38b7a1bdde69febb77218d73e = L.marker(
+                [23.9, 87.9],
+                {
+}
+            ).addTo(feature_group_0b1e7b8dccf38f68b757fb20b0603252);
+        
+    
+            var div_icon_9eb89d87fd7cbd380e9716f5991615e8 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:9px;font-family:Arial;font-weight:bold;color:#333;white-space:nowrap;text-shadow:1px 1px 2px white\u0027\u003eWest Bengal\u003c/div\u003e",
+  "iconSize": [120, 20],
+  "iconAnchor": [60, 0],
+  "className": "empty",
+});
+        
+    
+                marker_f71656a38b7a1bdde69febb77218d73e.setIcon(div_icon_9eb89d87fd7cbd380e9716f5991615e8);
+            
+    
+            var layer_control_3f86b563080b63fe01403a15cb9a741b_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_882584c229730c2c606bffbfdf9518d2,
+                },
+                overlays :  {
+                    "Overall" : feature_group_cbbd4d8f8041590f91baefb1fb7caeb1,
+                    "Summer" : feature_group_284a46c30c1729b4fbcbced71796089b,
+                    "Monsoon" : feature_group_8946eeb69bfe831da2d13be5d37bf3c4,
+                    "Winter" : feature_group_0b1e7b8dccf38f68b757fb20b0603252,
+                },
+            };
+            let layer_control_3f86b563080b63fe01403a15cb9a741b = L.control.layers(
+                layer_control_3f86b563080b63fe01403a15cb9a741b_layers.base_layers,
+                layer_control_3f86b563080b63fe01403a15cb9a741b_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_20e5a1fc81ff5aa40fc8a9deee2f2010);
+
+        
+</script>
+</html>
