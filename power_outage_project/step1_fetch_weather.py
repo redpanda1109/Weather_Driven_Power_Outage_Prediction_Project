@@ -25,7 +25,7 @@ PARAMS = {
 }
 
 START_DATE = "20130331"
-END_DATE   = "20260414"
+END_DATE   = "20260524"
 
 
 def fetch_nasa_weather(state: str, lat: float, lon: float) -> pd.DataFrame | None:

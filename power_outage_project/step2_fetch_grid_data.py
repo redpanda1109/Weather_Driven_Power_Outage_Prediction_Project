@@ -19,7 +19,7 @@ os.makedirs("data", exist_ok=True)
 
 POSOCO_URL    = "https://robbieandrew.github.io/india/data/POSOCO_data.csv"
 START_FILTER  = "2013-03-31"
-END_FILTER    = "2026-04-14"
+END_FILTER    = "2026-05-24"
 
 # POSOCO CSV uses slightly different state name formats — mapping table
 POSOCO_STATE_MAP = {
